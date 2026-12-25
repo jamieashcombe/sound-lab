@@ -1,0 +1,10 @@
+.DS_Store
+__pycache__/
+*.pyc
+*.dat
+*.mp4
+*.mov
+*.zip
+outputs/
+work/cafe/shots/
+.venv/

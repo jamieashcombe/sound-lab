@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1015">
+<meta name="description" content="硅基视野 · 六组 ChatGPT 和 Codex 声音实战。听游戏音效、乐器、赛车和咖啡馆配音，下载 WAV 和源代码。">
+<title>声音实验室 · 硅基视野</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg class="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+<symbol id="ear" viewBox="0 0 24 24"><path d="M3 17v-5a9 9 0 0 1 18 0v5M3 16a3 3 0 0 1 3-3h1v8H6a3 3 0 0 1-3-3zm18 0a3 3 0 0 0-3-3h-1v8h1a3 3 0 0 0 3-3z"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z" fill="currentColor"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></symbol>
+</svg>
+<header><div class="wrap bar">
+<a class="brand" href="./" aria-label="硅基视野首页"><svg viewBox="0 0 36 32"><path d="M2 13v6M8 7v18M14 2v28M20 10v12M26 5v22M32 13v6"/></svg>硅基视野</a>
+<nav><a href="https://youtu.be/V6KhVVqFrV0" target="_blank" rel="noopener">看本期视频<svg><use href="#arrow"/></svg></a><a href="https://github.com/jamieashcombe/sound-lab" target="_blank" rel="noopener">GitHub<svg><use href="#arrow"/></svg></a></nav>
+</div></header>
+<main class="wrap">
+<div class="head">
+ <div><div class="edition"><i></i> EP. 05　/　圣诞特集</div>
+ <h1>声音实验室<span>.</span></h1>
+ <p>用 ChatGPT 和 Codex 做声音。选个场景，听听每一层加进来有什么变化。</p></div>
+ <div class="actions">
+ <a class="primary" href="https://github.com/jamieashcombe/sound-lab/archive/refs/heads/main.zip"><svg><use href="#down"/></svg>打包下载代码和音频</a>
+ <small>MIT 许可<i>　·　</i><span>48 kHz 立体声</span></small>
+ </div>
+</div>
+<div id="tabs" role="group" aria-label="选择实战场景"></div>
+<div class="studio">
+ <article>
+ <div class="stage"><canvas width="1920" height="1080" aria-label="试听动画"></canvas></div>
+ <div id="deck">
+ <button id="start" aria-label="播放"><svg><use href="#play"/></svg></button>
+ <div class="readout"><div class="track"><b id="track"></b><time id="clock"></time></div>
+ <div class="seek"><svg id="wave" viewBox="0 0 560 64" preserveAspectRatio="none" aria-hidden="true"></svg>
+ <input type="range" id="position" min="0" max="1000" value="0" aria-label="播放进度"></div></div>
+ <a id="save" class="download" download aria-label="下载当前 WAV"><svg><use href="#down"/></svg>WAV</a>
+ </div>
+ <div class="hint"><svg><use href="#ear"/></svg><span id="tip"></span></div>
+ <div id="problem" role="status"></div>
+ </article>
+ <aside>
+ <div class="aside-title"><h2 id="section"></h2><small id="total"></small></div>
+ <div id="list"></div>
+ <div class="links"><a id="sceneLink" href="#">查看场景代码<svg><use href="#arrow"/></svg></a><a href="https://github.com/jamieashcombe/sound-lab/blob/main/prompts.md">实战提示词<svg><use href="#arrow"/></svg></a></div>
+ </aside>
+</div>
+<section class="note"><h2>想自己动手？</h2>
+<p>点击音轨试听，用右侧箭头下载单条 WAV。整包包含 33 条试听音频、16 条制作素材和后期脚本。解压后直接打开 index.html 就能离线体验。</p>
+<p>代码和随附音频可按 <a href="LICENSE">MIT 许可</a> 免费使用，请保留版权与许可声明。官方演示和第三方实拍不在包内，咖啡馆用时间轴展示声音分层。<a href="https://github.com/jamieashcombe/sound-lab#咖啡馆画面">实拍素材出处与复现方法 ↗</a></p></section>
+<noscript>请开启 JavaScript 使用播放器，或点击页面顶部的打包下载按钮。</noscript>
+</main>
+<footer class="wrap"><span>硅基视野　/　看懂科技，读懂商业。</span><span>33 WAV　·　06 SCENES</span></footer>
+<script>const canvas=document.querySelector('canvas')</script>
+<script src="library.js"></script>
+<script src="scenes/base.js"></script>
+<script src="scenes/runner.js"></script>
+<script src="scenes/arc.js"></script>
+<script src="scenes/viz.js"></script>
+<script src="scenes/spectra.js"></script>
+<script src="scenes/race.js"></script>
+<script src="scenes/cafe.js"></script>
+<script src="player.js"></script>
+</body></html>
